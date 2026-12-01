@@ -1,0 +1,33 @@
+name: ESP32-P4 builds
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: espressif/esp-idf
+          ref: 08e0d30a74ad0bfd5a34933142b80f45619ee410
+          path: esp-idf
+          submodules: recursive
+          persist-credentials: false
+      - name: Install ESP32-P4 tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flex bison gperf ninja-build
+          ./esp-idf/install.sh esp32p4
+      - name: Build firmware and examples
+        run: |
+          . ./esp-idf/export.sh
+          bash tools/build.sh
