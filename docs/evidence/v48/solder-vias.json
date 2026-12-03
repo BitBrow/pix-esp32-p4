@@ -1,0 +1,88 @@
+{
+  "cam_sha256": "988e34b793bf9ed69b1f68f26f4b3a1ef017d50894132f520ed8dbf149ff9131",
+  "vias_checked": 237,
+  "exposed_or_under_paste": [
+    {
+      "net": "EXT_5V",
+      "xy_mm": [
+        17.22,
+        7.63
+      ],
+      "bore_mm": 0.35,
+      "artwork_area_over_bore_mm2": {
+        "GTS": 0.0,
+        "GBS": 0.0295847,
+        "GTP": 0.0,
+        "GBP": 0.0133237
+      },
+      "contacting_lands": [
+        [
+          2,
+          "EXT_5V"
+        ]
+      ]
+    },
+    {
+      "net": "GND",
+      "xy_mm": [
+        3.20702,
+        7.242012
+      ],
+      "bore_mm": 0.2,
+      "artwork_area_over_bore_mm2": {
+        "GTS": 0.0,
+        "GBS": 0.0314033,
+        "GTP": 0.0,
+        "GBP": 0.0310578
+      },
+      "contacting_lands": [
+        [
+          2,
+          "GND"
+        ]
+      ]
+    },
+    {
+      "net": "GND",
+      "xy_mm": [
+        20.371884,
+        8.236832
+      ],
+      "bore_mm": 0.2,
+      "artwork_area_over_bore_mm2": {
+        "GTS": 0.0314033,
+        "GBS": 0.0,
+        "GTP": 0.0314033,
+        "GBP": 0.0
+      },
+      "contacting_lands": [
+        [
+          1,
+          "GND"
+        ]
+      ]
+    },
+    {
+      "net": "+3V3",
+      "xy_mm": [
+        3.335,
+        17.845
+      ],
+      "bore_mm": 0.2,
+      "artwork_area_over_bore_mm2": {
+        "GTS": 0.0,
+        "GBS": 0.0287056,
+        "GTP": 0.0,
+        "GBP": 0.0198701
+      },
+      "contacting_lands": [
+        [
+          2,
+          "+3V3"
+        ]
+      ]
+    }
+  ],
+  "paste_overlap_count": 4,
+  "scope": "Actual Gerber opening vs drilled bore. Require nonconductive epoxy fill, planarization and copper cap for solderable drill openings."
+}

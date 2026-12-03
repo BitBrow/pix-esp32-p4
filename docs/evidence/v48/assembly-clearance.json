@@ -1,0 +1,176 @@
+{
+  "parts": 134,
+  "overlaps": [],
+  "below_layout_target_035mm": [
+    {
+      "parts": [
+        "C1",
+        "C3"
+      ],
+      "envelope_gap_mm": 0.1801
+    },
+    {
+      "parts": [
+        "C1",
+        "C31"
+      ],
+      "envelope_gap_mm": 0.22795
+    },
+    {
+      "parts": [
+        "C1",
+        "C105"
+      ],
+      "envelope_gap_mm": 0.1801
+    },
+    {
+      "parts": [
+        "C1",
+        "R1"
+      ],
+      "envelope_gap_mm": 0.16352
+    },
+    {
+      "parts": [
+        "C6",
+        "C38"
+      ],
+      "envelope_gap_mm": 0.2201
+    },
+    {
+      "parts": [
+        "C11",
+        "R10"
+      ],
+      "envelope_gap_mm": 0.29852
+    },
+    {
+      "parts": [
+        "C23",
+        "D102"
+      ],
+      "envelope_gap_mm": 0.17011
+    },
+    {
+      "parts": [
+        "C27",
+        "C29"
+      ],
+      "envelope_gap_mm": 0.156
+    },
+    {
+      "parts": [
+        "C29",
+        "C32"
+      ],
+      "envelope_gap_mm": 0.2501
+    },
+    {
+      "parts": [
+        "C36",
+        "C106"
+      ],
+      "envelope_gap_mm": 0.2
+    },
+    {
+      "parts": [
+        "C37",
+        "C41"
+      ],
+      "envelope_gap_mm": 0.22021
+    },
+    {
+      "parts": [
+        "C103",
+        "R102"
+      ],
+      "envelope_gap_mm": 0.31353
+    },
+    {
+      "parts": [
+        "C108",
+        "U105"
+      ],
+      "envelope_gap_mm": 0.205
+    },
+    {
+      "parts": [
+        "C114",
+        "R4"
+      ],
+      "envelope_gap_mm": 0.1831
+    },
+    {
+      "parts": [
+        "C115",
+        "R4"
+      ],
+      "envelope_gap_mm": 0.17363
+    },
+    {
+      "parts": [
+        "J101",
+        "Q101"
+      ],
+      "envelope_gap_mm": 0.29963
+    },
+    {
+      "parts": [
+        "Q101",
+        "R6"
+      ],
+      "envelope_gap_mm": 0.17799
+    },
+    {
+      "parts": [
+        "Q101",
+        "R104"
+      ],
+      "envelope_gap_mm": 0.20799
+    },
+    {
+      "parts": [
+        "R1",
+        "U103"
+      ],
+      "envelope_gap_mm": 0.32813
+    },
+    {
+      "parts": [
+        "R8",
+        "R9"
+      ],
+      "envelope_gap_mm": 0.31152
+    },
+    {
+      "parts": [
+        "R23",
+        "R24"
+      ],
+      "envelope_gap_mm": 0.28705
+    },
+    {
+      "parts": [
+        "R102",
+        "R103"
+      ],
+      "envelope_gap_mm": 0.21599
+    },
+    {
+      "parts": [
+        "R103",
+        "U102"
+      ],
+      "envelope_gap_mm": 0.28548
+    },
+    {
+      "parts": [
+        "R107",
+        "R108"
+      ],
+      "envelope_gap_mm": 0.23152
+    }
+  ],
+  "screw_head_intrusions": [],
+  "scope": "Top-view native package/pad envelopes; mating height and assembly tolerance require separate checks."
+}

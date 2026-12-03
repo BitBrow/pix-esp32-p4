@@ -2,6 +2,8 @@
 
 此仓库维护 Pix 10.1 英寸 USB 副屏的 ESP32-P4 固件。Windows 上位机和主题编辑器见 [Pix Studio](https://github.com/BitBrow/pix-studio)。
 
+[图文项目说明](https://bitbrow.github.io/pix-esp32-p4/) · [立创开源硬件工程](https://oshwhub.com/li-chuang-kai-fa-ban/project_tboybngb)
+
 | 目录 | 用途 |
 | --- | --- |
 | `firmware/` | Windows 扩展桌面与 WinUSB 状态屏的主固件 |

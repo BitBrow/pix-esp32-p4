@@ -1,0 +1,75 @@
+{
+  "previous_sha256": "23133fe8fd08ff455d92a108849a9b603546889529ef85efc28fb869d9be450d",
+  "final_sha256": "3bfcbe056d95bbb0e00a33a4ba44b275926aa1aa5626fa1f64b785b1e2c81e74",
+  "added": [],
+  "removed": [
+    "C201",
+    "U201"
+  ],
+  "material_changes": {
+    "U107": "C2149796"
+  },
+  "changed_pin_numbers": {
+    "U107": {
+      "5": [
+        "LCD_1V8",
+        "LCD_IO_3V3"
+      ],
+      "6": [
+        null,
+        "LCD_IO_3V3"
+      ]
+    },
+    "C115": {
+      "1": [
+        "LCD_1V8",
+        "LCD_IO_3V3"
+      ]
+    },
+    "U1": {
+      "10": [
+        null,
+        "LCD_VDD_EN"
+      ],
+      "2": [
+        "LCD_VDD_EN",
+        null
+      ]
+    },
+    "J201": {
+      "27": [
+        "LCD_RESET_1V8_N",
+        "LCD_RESET_N"
+      ],
+      "29": [
+        "LCD_1V8",
+        "LCD_IO_3V3"
+      ]
+    },
+    "C202": {
+      "1": [
+        "LCD_1V8",
+        "LCD_IO_3V3"
+      ]
+    }
+  },
+  "unexpected": [],
+  "identical_native_pages": [
+    {
+      "page": "01 USB and CC",
+      "sha256": "9c7624bcfb33dac7133f84ff82de9cc5a76cda8e49f55544ce9cdd067bdbd21e"
+    },
+    {
+      "page": "02 System power",
+      "sha256": "6364e4e77a1cc7cda836675c3b2030372261715e0518ee26974e9385f35dc34e"
+    },
+    {
+      "page": "05 Core and decoupling",
+      "sha256": "a91090ce919df31f14f7638f0dea891409e7358339eac5f46aedc478689cc720"
+    },
+    {
+      "page": "06 Flash and UART",
+      "sha256": "24fcdaa64f1481f59b68cea1d3569c17db5493f9cfdcdf5cdf4db53385714f63"
+    }
+  ]
+}

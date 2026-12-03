@@ -1,0 +1,19 @@
+{
+  "project": "P4_USB_Display_V1.0.eprj3",
+  "pages": [
+    "01 USB and CC",
+    "02 System power",
+    "03 Display power",
+    "04 MCU and startup",
+    "05 Core and decoupling",
+    "06 Flash and UART",
+    "07 LCD and touch"
+  ],
+  "parts": 134,
+  "pins": 490,
+  "nets": 80,
+  "differences": [],
+  "erc": {
+    "warn": 5
+  }
+}

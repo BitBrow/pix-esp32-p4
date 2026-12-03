@@ -1,0 +1,18 @@
+{
+  "Top": {
+    "original_ink_over_final_mask_mm2": 2.603785,
+    "final_ink_over_final_mask_mm2": 0.0,
+    "final_minimum_mask_clearance_mm": 0.174002,
+    "ink_area_mm2": 55.7197
+  },
+  "Bottom": {
+    "original_ink_over_final_mask_mm2": 10.341531,
+    "final_ink_over_final_mask_mm2": 0.0,
+    "final_minimum_mask_clearance_mm": 0.174003,
+    "ink_area_mm2": 56.3428
+  },
+  "source_cam_sha256": "c7c3e798bbc4b8eb1f4ca2931175fa6c86f1a765c334d999b5078ef55dafbce0",
+  "reopened_cam_sha256": "03f2e4dc19a858cfb8f21d9ec445868948317668194181c30bfa56359b0c4b59",
+  "gerber_zip": "after-silk.zip",
+  "same_drill_commands_excluding_timestamp": true
+}

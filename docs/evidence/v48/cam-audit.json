@@ -1,0 +1,295 @@
+{
+  "cam_sha256": "988e34b793bf9ed69b1f68f26f4b3a1ef017d50894132f520ed8dbf149ff9131",
+  "editor_sha256": "1a0b16e8ada178cc825623144073afb02732f83ba6e21d98741ae652ae149449",
+  "pcb_sha256": "52a15fa33d0ee526cd8188cebe03ab08b5e0526557ce55d927454245674042ad",
+  "schematic_sha256": "201d94838203e14135a8c27450bbbed2f40ccf9ff04f5809bb249953cdfadd93",
+  "physical_pads": 490,
+  "connected_pin_count": 420,
+  "NC_pin_count": 70,
+  "net_count": 80,
+  "schematic_pins_absent": [],
+  "logical_mismatches": [],
+  "pads_without_unique_copper_contact": [],
+  "shorts": [],
+  "opens": {},
+  "islands_by_layer": {
+    "1": 279,
+    "15": 168,
+    "16": 180,
+    "2": 206,
+    "17": 215,
+    "18": 168
+  },
+  "copper_area_mm2": {
+    "1": 569.5579,
+    "15": 897.7328,
+    "16": 637.1046,
+    "2": 565.7816,
+    "17": 800.8125,
+    "18": 888.7952
+  },
+  "GND_area_mm2": {
+    "1": 320.0185,
+    "15": 867.4606,
+    "16": 92.7881,
+    "2": 326.8491,
+    "17": 16.8064,
+    "18": 857.5546
+  },
+  "board_pth_and_slots": 480,
+  "board_npth": 6,
+  "pth_without_copper": [],
+  "pth_without_assigned_net": [],
+  "copper_without_pad_count": 0,
+  "largest_unassigned_copper_mm2": 0,
+  "reference_paths": {
+    "DSI_CLKN L1": {
+      "length_mm": 2.91293,
+      "outside_center_mm": 0.98912,
+      "outside_one_h_margin_mm": 1.58643
+    },
+    "DSI_CLKN L6": {
+      "length_mm": 5.26492,
+      "outside_center_mm": 1.48839,
+      "outside_one_h_margin_mm": 2.19339
+    },
+    "DSI_CLKN_SOC L1": {
+      "length_mm": 2.70689,
+      "outside_center_mm": 0.0,
+      "outside_one_h_margin_mm": 0.0
+    },
+    "DSI_CLKP L1": {
+      "length_mm": 2.86884,
+      "outside_center_mm": 0.96541,
+      "outside_one_h_margin_mm": 1.45318
+    },
+    "DSI_CLKP L6": {
+      "length_mm": 5.24038,
+      "outside_center_mm": 1.00383,
+      "outside_one_h_margin_mm": 2.11071
+    },
+    "DSI_CLKP_SOC L1": {
+      "length_mm": 2.70697,
+      "outside_center_mm": 0.0,
+      "outside_one_h_margin_mm": 0.0
+    },
+    "DSI_D0N L1": {
+      "length_mm": 2.9925,
+      "outside_center_mm": 0.98019,
+      "outside_one_h_margin_mm": 1.4089
+    },
+    "DSI_D0N L6": {
+      "length_mm": 3.61584,
+      "outside_center_mm": 1.16552,
+      "outside_one_h_margin_mm": 1.78209
+    },
+    "DSI_D0P L1": {
+      "length_mm": 2.98866,
+      "outside_center_mm": 0.9706,
+      "outside_one_h_margin_mm": 1.40869
+    },
+    "DSI_D0P L6": {
+      "length_mm": 3.55145,
+      "outside_center_mm": 1.19039,
+      "outside_one_h_margin_mm": 1.95258
+    },
+    "DSI_D1N L1": {
+      "length_mm": 3.0646,
+      "outside_center_mm": 0.9629,
+      "outside_one_h_margin_mm": 1.42131
+    },
+    "DSI_D1N L6": {
+      "length_mm": 5.4228,
+      "outside_center_mm": 1.03292,
+      "outside_one_h_margin_mm": 2.13635
+    },
+    "DSI_D1P L1": {
+      "length_mm": 3.15269,
+      "outside_center_mm": 0.9735,
+      "outside_one_h_margin_mm": 1.67696
+    },
+    "DSI_D1P L6": {
+      "length_mm": 5.40919,
+      "outside_center_mm": 1.47443,
+      "outside_one_h_margin_mm": 1.9504
+    },
+    "DSI_DATAN0_SOC L1": {
+      "length_mm": 4.41598,
+      "outside_center_mm": 0.0,
+      "outside_one_h_margin_mm": 0.0
+    },
+    "DSI_DATAN1_SOC L1": {
+      "length_mm": 2.89925,
+      "outside_center_mm": 0.0,
+      "outside_one_h_margin_mm": 0.0
+    },
+    "DSI_DATAP0_SOC L1": {
+      "length_mm": 4.41824,
+      "outside_center_mm": 0.0,
+      "outside_one_h_margin_mm": 0.0
+    },
+    "DSI_DATAP1_SOC L1": {
+      "length_mm": 2.88778,
+      "outside_center_mm": 0.0,
+      "outside_one_h_margin_mm": 0.0
+    },
+    "USB_DM L1": {
+      "length_mm": 21.39275,
+      "outside_center_mm": 0.0,
+      "outside_one_h_margin_mm": 1.6684
+    },
+    "USB_DP L1": {
+      "length_mm": 20.51707,
+      "outside_center_mm": 1.38719,
+      "outside_one_h_margin_mm": 2.01914
+    },
+    "USB_DP L5": {
+      "length_mm": 0.99822,
+      "outside_center_mm": 0.79822,
+      "outside_one_h_margin_mm": 0.99822
+    }
+  },
+  "pair_geometry_criterion": "0.06 mm centerline samples, nearest opposite-polarity segment on the same copper layer, angular difference <=15 deg and edge gap within 0.1524 +/-0.04 mm; includes pad escape, ends and branches. This geometric sampling is not an impedance measurement.",
+  "pair_geometry": {
+    "USB_DP": {
+      "pair": "USB2 HS",
+      "centerline_mm": 21.5153,
+      "same_layer_parallel_near_target_mm": 13.838,
+      "nominal_coupled_width_and_gap_mm": 12.8385,
+      "nominal_separated_50_or_45_ohm_width_mm": 1.3104,
+      "other_neck_or_transition_mm": 7.3665,
+      "near_target_percent": 64.3,
+      "largest_measured_edge_gap_mm": 1.2413
+    },
+    "USB_DM": {
+      "pair": "USB2 HS",
+      "centerline_mm": 21.3927,
+      "same_layer_parallel_near_target_mm": 14.8283,
+      "nominal_coupled_width_and_gap_mm": 13.8288,
+      "nominal_separated_50_or_45_ohm_width_mm": 0.69,
+      "other_neck_or_transition_mm": 6.874,
+      "near_target_percent": 69.3,
+      "largest_measured_edge_gap_mm": 0.7638
+    },
+    "DSI_CLKP_SOC": {
+      "pair": "DSI CLK source",
+      "centerline_mm": 2.707,
+      "same_layer_parallel_near_target_mm": 1.8533,
+      "nominal_coupled_width_and_gap_mm": 1.4645,
+      "nominal_separated_50_or_45_ohm_width_mm": 0.0,
+      "other_neck_or_transition_mm": 1.2425,
+      "near_target_percent": 68.5,
+      "largest_measured_edge_gap_mm": 0.7402
+    },
+    "DSI_CLKN_SOC": {
+      "pair": "DSI CLK source",
+      "centerline_mm": 2.7069,
+      "same_layer_parallel_near_target_mm": 1.8535,
+      "nominal_coupled_width_and_gap_mm": 1.4647,
+      "nominal_separated_50_or_45_ohm_width_mm": 0.0,
+      "other_neck_or_transition_mm": 1.2422,
+      "near_target_percent": 68.5,
+      "largest_measured_edge_gap_mm": 0.7401
+    },
+    "DSI_CLKP": {
+      "pair": "DSI CLK panel",
+      "centerline_mm": 8.1092,
+      "same_layer_parallel_near_target_mm": 4.0267,
+      "nominal_coupled_width_and_gap_mm": 4.0267,
+      "nominal_separated_50_or_45_ohm_width_mm": 2.8688,
+      "other_neck_or_transition_mm": 1.2137,
+      "near_target_percent": 49.7,
+      "largest_measured_edge_gap_mm": 1.2394
+    },
+    "DSI_CLKN": {
+      "pair": "DSI CLK panel",
+      "centerline_mm": 8.1779,
+      "same_layer_parallel_near_target_mm": 4.1014,
+      "nominal_coupled_width_and_gap_mm": 4.1014,
+      "nominal_separated_50_or_45_ohm_width_mm": 2.9129,
+      "other_neck_or_transition_mm": 1.1635,
+      "near_target_percent": 50.2,
+      "largest_measured_edge_gap_mm": 0.9862
+    },
+    "DSI_DATAP0_SOC": {
+      "pair": "DSI D0 source",
+      "centerline_mm": 4.4182,
+      "same_layer_parallel_near_target_mm": 3.4172,
+      "nominal_coupled_width_and_gap_mm": 3.0282,
+      "nominal_separated_50_or_45_ohm_width_mm": 0.0,
+      "other_neck_or_transition_mm": 1.39,
+      "near_target_percent": 77.3,
+      "largest_measured_edge_gap_mm": 0.7457
+    },
+    "DSI_DATAN0_SOC": {
+      "pair": "DSI D0 source",
+      "centerline_mm": 4.416,
+      "same_layer_parallel_near_target_mm": 3.4548,
+      "nominal_coupled_width_and_gap_mm": 3.0659,
+      "nominal_separated_50_or_45_ohm_width_mm": 0.0,
+      "other_neck_or_transition_mm": 1.3501,
+      "near_target_percent": 78.2,
+      "largest_measured_edge_gap_mm": 0.7405
+    },
+    "DSI_D0P": {
+      "pair": "DSI D0 panel",
+      "centerline_mm": 6.5401,
+      "same_layer_parallel_near_target_mm": 2.5348,
+      "nominal_coupled_width_and_gap_mm": 2.5348,
+      "nominal_separated_50_or_45_ohm_width_mm": 2.9887,
+      "other_neck_or_transition_mm": 1.0166,
+      "near_target_percent": 38.8,
+      "largest_measured_edge_gap_mm": 1.095
+    },
+    "DSI_D0N": {
+      "pair": "DSI D0 panel",
+      "centerline_mm": 6.6083,
+      "same_layer_parallel_near_target_mm": 2.6455,
+      "nominal_coupled_width_and_gap_mm": 2.6455,
+      "nominal_separated_50_or_45_ohm_width_mm": 2.9925,
+      "other_neck_or_transition_mm": 0.9704,
+      "near_target_percent": 40.0,
+      "largest_measured_edge_gap_mm": 1.1916
+    },
+    "DSI_DATAP1_SOC": {
+      "pair": "DSI D1 source",
+      "centerline_mm": 2.8878,
+      "same_layer_parallel_near_target_mm": 2.0438,
+      "nominal_coupled_width_and_gap_mm": 1.6549,
+      "nominal_separated_50_or_45_ohm_width_mm": 0.0,
+      "other_neck_or_transition_mm": 1.2329,
+      "near_target_percent": 70.8,
+      "largest_measured_edge_gap_mm": 0.7533
+    },
+    "DSI_DATAN1_SOC": {
+      "pair": "DSI D1 source",
+      "centerline_mm": 2.8992,
+      "same_layer_parallel_near_target_mm": 2.0159,
+      "nominal_coupled_width_and_gap_mm": 1.627,
+      "nominal_separated_50_or_45_ohm_width_mm": 0.0,
+      "other_neck_or_transition_mm": 1.2723,
+      "near_target_percent": 69.5,
+      "largest_measured_edge_gap_mm": 0.7722
+    },
+    "DSI_D1P": {
+      "pair": "DSI D1 panel",
+      "centerline_mm": 8.5619,
+      "same_layer_parallel_near_target_mm": 4.3752,
+      "nominal_coupled_width_and_gap_mm": 4.3752,
+      "nominal_separated_50_or_45_ohm_width_mm": 3.1527,
+      "other_neck_or_transition_mm": 1.034,
+      "near_target_percent": 51.1,
+      "largest_measured_edge_gap_mm": 1.0156
+    },
+    "DSI_D1N": {
+      "pair": "DSI D1 panel",
+      "centerline_mm": 8.4874,
+      "same_layer_parallel_near_target_mm": 4.3844,
+      "nominal_coupled_width_and_gap_mm": 4.3844,
+      "nominal_separated_50_or_45_ohm_width_mm": 3.0646,
+      "other_neck_or_transition_mm": 1.0384,
+      "near_target_percent": 51.7,
+      "largest_measured_edge_gap_mm": 1.6345
+    }
+  }
+}

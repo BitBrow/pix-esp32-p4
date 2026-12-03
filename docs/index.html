@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pix ESP32-P4 是一块面向立创泰山派 10.1 英寸 MIPI 屏的 USB 副屏板，支持 Windows 扩展桌面和 Pix 状态屏。这里记录硬件设计、首板调试和开源项目入口。">
+  <title>Pix ESP32-P4 USB 副屏 | 项目说明</title>
+  <link rel="stylesheet" href="report.css">
+  <script src="report.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> Pix ESP32-P4</a>
+      <nav aria-label="项目章节">
+        <a href="#prompt">许愿</a>
+        <a href="#process">全过程</a>
+        <a href="#versions">PCB</a>
+        <a href="#pitfalls">踩过的坑</a>
+        <a href="#bench">实板</a>
+        <a href="#open-source">开源项目</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="meta"><span class="status-dot" aria-hidden="true"></span> ESP32-P4 USB 副屏 <span class="meta-divider"></span> <time datetime="2026-12-02">2026.12.02</time></div>
+        <h1 id="title">Pix ESP32-P4<br>USB 副屏</h1>
+        <p class="hero-lead"><strong>走线马马虎虎，但首板一把过。</strong> 我就向 AI 许了个愿，把手头的立创泰山派10.1 英寸 MIPI 屏做成电脑副屏。PCB 怎么排、线怎么走，我没给任何专项提示词。我想试试 AI 能不能交出一整套打样资料。我拿去下单，收到首板后和 AI 一起调固件，最后在同一块板上跑通了 Windows 扩展桌面和 Pix 状态屏。</p>
+        <div class="actions">
+          <a class="button primary" href="#bench">看实板与点亮</a>
+          <a class="button secondary" href="#versions">看实际走线</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-board">
+          <img src="assets/board-top.jpg" alt="手持首板照片，中央是 ESP32-P4，周边可见 USB-C、两只 FPC 插座、5 V 接口和 BOOT 按键" fetchpriority="high">
+        </div>
+        <figcaption><span><strong>首板顶面</strong> · 实物拍摄</span><button type="button" class="text-button media-button" data-image="assets/board-top.jpg" data-caption="ESP32-P4 首板 · 顶面实拍">看原图</button></figcaption>
+      </figure>
+      <dl class="metrics" aria-label="六层归档工程数据">
+        <div><dt>板框</dt><dd>38 × 30 <span>mm</span></dd></div>
+        <div><dt>铜层 / 器件</dt><dd>6 <span>层</span> / 134 <span>件</span></dd></div>
+        <div><dt>Gerber 与镀孔连通</dt><dd>80 / 80 <span>网</span></dd></div>
+        <div><dt>原生 PCB DRC</dt><dd>0 <span>项</span></dd></div>
+      </dl>
+    </section>
+
+    <section id="prompt" class="section wrap" aria-labelledby="prompt-title">
+      <h2 id="prompt-title">我就许了个愿</h2>
+      <blockquote class="wish">我手头有块立创泰山派10.1 英寸 MIPI 屏。能不能用 ESP32-P4 做块小板，插上 USB 就能当电脑副屏？</blockquote>
+    </section>
+
+    <section id="process" class="section wrap" aria-labelledby="process-title">
+      <p class="eyebrow">执行与分工</p>
+      <h2 id="process-title">从开工到上板</h2>
+      <div class="process-grid">
+        <ol class="timeline">
+          <li><h3>确认需求与屏幕资料</h3><p>我给出 ESP32-P4、立创泰山派10.1 英寸 MIPI 屏和 Windows 副屏目标。AI 核对 31 针 FPC、ILI9881C、双通道 DSI 和供电预算。我向屏厂确认这套总成的 VDD 和 VDDIO 都用 3.3 V。</p><a href="evidence/design/display-review.md" download>屏幕及针脚评审</a></li>
+          <li><h3>画原理图，逐模块审图</h3><p>AI 按立创编号取库、选料、算背光电流，生成 10 页原生图。第一次图页用了太多标签，我给了工程师的图做可读性参考。调整后归成七页，并回读网表和 ERC。</p><div class="timeline-links"><a href="evidence/design/schematic.pdf" target="_blank" rel="noopener">七页原理图 PDF</a><a href="evidence/design/schematic-bom.xlsx" download>BOM</a></div></li>
+          <li><h3>定板框，先摆后走</h3><p>我确认原理图后让 AI 做紧凑板框，再确认布局。AI 试排后选 38 × 30 mm，把 USB-C、两条排线、UART 与供电接口的操作空间一起考虑。先排主控、串阻、晶振、电源和去耦，再试走关键线。</p><div class="timeline-links"><a href="assets/outline.png" target="_blank" rel="noopener">板框尺寸图</a><a href="assets/pre-route.png" target="_blank" rel="noopener">布线前布局</a><a href="evidence/design/layout-review.md" download>布局阶段记录</a></div></li>
+          <li><h3>出一套资料，准备打样</h3><p>AI 完成六层 PCB，导出制造资料并检查铜层、钻孔、丝印和钢网。归档工程重开得到 DRC 0 项、80 网全通。</p><a href="#versions">看最终 PCB</a></li>
+          <li><h3>我下单，首板调通</h3><p>我负责下单和实际操作硬件，AI 协助编写与调整固件、梳理烧录和排查步骤。第一轮打回来的板就跑通了。先通过 UART 验证启动，再点亮面板，最后把 Windows 扩展桌面和 Pix 状态屏一起做进固件。</p><a href="#bench">查看实板和打样记录</a></li>
+        </ol>
+        <aside class="method" aria-labelledby="method-title">
+          <h3 id="method-title">CLI 实际做了什么</h3>
+          <dl>
+            <div><dt>本机嘉立创 EDA 专业版</dt><dd>按立创编号取库，打开原生工程，回读器件和网络，执行 ERC、DRC、覆铜与导出。原理图阶段记录的客户端版本为 <code>4.1.111.d742969f</code>。</dd></div>
+            <div><dt>AI 生成的项目脚本</dt><dd>生成原生图页和 PCB 图元。布局脚本在接口、板框和真实焊盘的约束内找位置。高速专项脚本按坐标执行差分路径，普通线主要由项目自己的搜索脚本完成，靠多次局部改线和移件收敛。</dd></div>
+            <div><dt>我参与的决定</dt><dd>产品目标、原理图风格、屏厂确认、阶段评审、下单和实物反馈。关键电气结论依赖资料和实板结果。</dd></div>
+          </dl>
+          <div class="source-links">
+            <a href="evidence/design/project-scripts.zip" download>项目脚本</a>
+            <a href="https://github.com/easyeda/easyeda-cli-skill" target="_blank" rel="noopener">官方 CLI Skill</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="versions" class="section wrap" aria-labelledby="versions-title">
+      <p class="eyebrow">实际铜层与布线检查</p>
+      <h2 id="versions-title">最终六层 PCB</h2>
+      <p class="section-intro">板框 38 × 30 mm。点击 L1 至 L6，可以看各层实际导出的 Gerber 铜图。</p>
+      <div class="pcb-panel">
+        <div class="pcb-view">
+          <div class="copper-viewer">
+            <div class="copper-top"><h3>Gerber 铜层图</h3><button id="copper-expand" class="text-button media-button" type="button" data-image="assets/copper-final.png" data-caption="最终六层 PCB · Gerber 铜图">展开整图</button></div>
+            <div id="layer-controls" class="layer-controls" role="group" aria-label="选择铜层">
+              <button type="button" data-layer="0" aria-pressed="true">L1</button><button type="button" data-layer="1" aria-pressed="false">L2</button><button type="button" data-layer="2" aria-pressed="false">L3</button><button type="button" data-layer="3" aria-pressed="false">L4</button><button type="button" data-layer="4" aria-pressed="false">L5</button><button type="button" data-layer="5" aria-pressed="false">L6</button>
+            </div>
+            <div id="layer-crop" class="layer-crop"><img id="copper-image" src="assets/copper-final.png" alt="最终六层 PCB · L1 顶层铜图" loading="lazy"></div>
+            <p id="layer-caption" class="image-note" aria-live="polite">L1 · 顶层</p>
+          </div>
+          <div class="pcb-readings">
+            <h3>归档工程检查</h3>
+            <p>从嘉立创 EDA 重开工程，核对原理图与 PCB 网络，再检查实际铜层和镀孔的连通性。</p>
+            <dl>
+              <div><dt>完全连通网络</dt><dd>80 / 80</dd></div>
+              <div><dt>异网短接</dt><dd>0</dd></div>
+              <div><dt>原生 DRC 项</dt><dd>0</dd></div>
+              <div><dt>布线过孔</dt><dd>237</dd></div>
+            </dl>
+            <div class="source-links">
+              <a href="https://oshwhub.com/li-chuang-kai-fa-ban/project_tboybngb">立创开源硬件工程</a>
+              <a href="evidence/v48/review.md" download>布线评审</a>
+              <a href="evidence/v48/cam-audit.json" download>实铜检查</a>
+              <a href="evidence/v48/drc.json" download>原始 DRC</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery" aria-label="工程图集">
+        <button class="gallery-card media-button" type="button" data-image="assets/display-power.png" data-caption="七页原理图第 03 页 · 屏幕电源与背光">
+          <img src="assets/display-power.png" alt="屏幕电源与背光原理图" loading="lazy"><span>原理图 · 屏电源与背光</span>
+        </button>
+        <button class="gallery-card media-button" type="button" data-image="assets/usb-return.png" data-caption="六层工程 · USB 局部与参考地，从实际铜图中提取">
+          <img src="assets/usb-return.png" alt="USB 短跨接及参考地铜面局部图" loading="lazy"><span>高速局部 · USB 回流</span>
+        </button>
+        <button class="gallery-card media-button" type="button" data-image="assets/silkscreen.png" data-caption="六层工程 · 顶面与底面实际丝印">
+          <img src="assets/silkscreen.png" alt="根据实际导出数据绘制的双面丝印" loading="lazy"><span>制造复核 · 双面丝印</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="pitfalls" class="section wrap" aria-labelledby="pitfalls-title">
+      <p class="eyebrow">这次打样想验证什么</p>
+      <h2 id="pitfalls-title">先让 AI 出一板，打回来看看</h2>
+      <p class="section-intro">我就想试试，许个愿望，AI 能不能真把它变成一块板。我拿它交的资料去打样，看看首板能不能烧录、点亮和当副屏用。走线没专门打磨，先把功能跑通。</p>
+      <div class="pitfalls">
+        <details open><summary><span class="topic">布局布线</span>走线还可以打磨</summary><div><p>我看板时记下了几个可以优化的地方，比如 DSI 扇出线宽过渡、能否少打几个过孔，以及 0402 焊盘之间该怎么留空。打样先验证功能。等首板跑通，再把这些要求写进 Skill，按具体的布局布线规范去打磨。</p><div class="source-links"><a href="#versions">看实际铜图</a><a href="evidence/design/high-speed-review.md" download>DSI 宽度与扇出复核</a></div></div></details>
+        <details><summary><span class="topic">原理图</span>第一次画得太依赖网络标签</summary><div><p>初稿用网络标签连得比较多，模块内部的电流和信号路径不好追。后来按工程师的图面范例重画局部连线，尤其要让降压反馈、去耦、开关和屏接口一眼能查。脚本增量改第 03 页时还曾丢掉图框库引用，修复后通过客户端重开核对。</p><div class="source-links"><button class="text-button media-button" type="button" data-image="assets/backlight-initial.png" data-caption="初稿 · 原理图第 04 页 · 恒流背光与 PWM">看初稿背光图</button><button class="text-button media-button" type="button" data-image="assets/display-power.png" data-caption="改版 · 原理图第 03 页 · 屏电源与背光">看改版背光图</button></div></div></details>
+        <details><summary><span class="topic">电气</span>四通道参考代码与两通道主控</summary><div><p>参考平台使用四通道。工程单独核对屏端 D0、D1、CLK、排线接触方向和 ILI9881C 两通道初始化。屏厂确认双 3.3 V 后，去掉原来的 1.8 V 屏端方案，保留两路独立使能和时序。USB 只做从机，保留 TUSB320LAI 检查电流通告，普通电流口依赖 J102 辅助供电的设计路径。</p><a href="evidence/design/schematic-review.md" download>电源和屏接口改版记录</a></div></details>
+        <details><summary><span class="topic">高速与回流</span>USB 正反插要分别看实际路径</summary><div><p>整网加总会算入两种插向和 ESD 分支，容易看错哪段产生了偏差。六层候选重做 D+ 的约 1 mm 短跨接和 D− 的保护器件入口。反插对内几何差从 0.155390 mm 降到 0.010744 mm，原生差分告警清零。过孔残桩、回流过渡和 USB 眼图仍是独立的验证项。</p><a href="evidence/design/usb-rework.md" download>两种 USB 路径候选</a></div></details>
+        <details><summary><span class="topic">制造</span>DRC 清零后，还得查丝印和焊膏</summary><div><p>丝印复核时，顶面、底面分别有 49 和 128 处丝印与阻焊开窗重叠。归档时两面已修到零交叠，但还保留 4 处孔口与钢网开口重叠，需要确认填孔与盖铜工艺。24 对器件低于布局阶段设定的 0.35 mm 间距目标，返修空间要从实际装配验证。</p><a href="evidence/design/assembly-review.md" download>装配和丝印复核</a></div></details>
+        <details><summary><span class="topic">协作</span>重放补丁，可能盖掉人的手改</summary><div><p>有些布线迭代从基准工程重新应用补丁。如果在别的快照里手调，下一轮脚本可能读不到这次修改。把人认可的布局、走线和已放行文件纳入同一基线，再允许 AI 生成候选，工程师才有办法稳定接手。</p><a href="evidence/design/project-scripts.zip" download>查看工程生成与复核脚本</a></div></details>
+      </div>
+    </section>
+
+    <section id="bench" class="section wrap" aria-labelledby="bench-title">
+      <p class="eyebrow">下单与实板调试</p>
+      <h2 id="bench-title">第一次打回来的板就能用</h2>
+      <div class="bench-proof">
+        <button type="button" class="gallery-card status-photo media-button" data-image="assets/board-powered.jpg" data-caption="首板点亮实拍 · ESP32-P4 板连接立创泰山派10.1 英寸 MIPI 屏，屏上显示宣传画面">
+          <img src="assets/board-powered.jpg" alt="首板与点亮的立创泰山派10.1 英寸 MIPI 屏同框，屏上显示宣传画面" width="4096" height="3027" loading="lazy">
+          <span>首板点亮实拍 · 宣传画面</span>
+        </button>
+        <div class="board-photos" aria-label="首板双面实拍">
+          <button type="button" class="gallery-card media-button" data-image="assets/board-top.jpg" data-caption="ESP32-P4 首板 · 顶面实拍">
+            <img src="assets/board-top.jpg" alt="首板顶面特写，可见主控、USB-C 和 BOOT" loading="lazy"><span>顶面特写</span>
+          </button>
+          <button type="button" class="gallery-card media-button" data-image="assets/board-bottom.jpg" data-caption="ESP32-P4 首板 · 底面实拍，可见 SW1 和 Flash">
+            <img src="assets/board-bottom.jpg" alt="首板底面特写，可见 SW1 复位按键和 Flash" loading="lazy"><span>底面特写</span>
+          </button>
+        </div>
+      </div>
+      <div class="mode-panel">
+        <h3>同一个 USB 数据口，两种显示用途</h3>
+        <dl class="mode-list">
+          <div><dt>Windows 扩展桌面 <code>MI_00</code></dt><dd>Windows 通过匹配的显示驱动把它当作第二屏。</dd></div>
+          <div><dt>Pix 状态屏 <code>MI_01</code></dt><dd>Pix Studio 通过 WinUSB 向这块屏发送状态主题。</dd></div>
+        </dl>
+        <p>我在首板上调通了这两种模式。一块面板在两个来源之间切换，状态屏释放显示后可以回到桌面。</p>
+      </div>
+      <div class="bench-grid">
+        <article class="bench-main"><h3>我在台架上做的事</h3><p>我拿整理好的资料下单。第一轮板子回来后，我接线、烧录、看屏幕，跟 AI 一起排查。面板点亮后，扩展桌面和状态屏也在同一块板上跑通了。</p>
+          <ol class="debug-steps">
+            <li><strong>先验证能启动。</strong> 通过 J5 的 3.3 V UART、BOOT 和 RESET 进入下载模式，先跑串口心跳。</li>
+            <li><strong>再验证本地显示。</strong> 单独使用 ILI9881C 两通道初始化和面板示例，检查点屏、背光和彩条。固件中的屏电源、复位和背光 GPIO 能对回原理图。</li>
+            <li><strong>最后接 Windows。</strong> 项目兼容记录写的是 Windows 10 x64 22H2 和 800 × 1280 竖屏实板。兼容说明也记了一个调试点：拖动明显变慢时，先检查 J101 实际协商到的 USB 速率。</li>
+          </ol>
+          <div class="source-links"><a href="assets/lcd-sheet.png" target="_blank" rel="noopener">屏幕连接原理图</a><a href="evidence/bench/pix-flash.md" download>构建与烧录说明</a><a href="https://github.com/BitBrow/pix-esp32-p4/tree/cf9c0475a1117697e3b33acd56bdcca77fd2096d" target="_blank" rel="noopener">Pix 固件</a></div>
+          <p class="note">上面是项目保留下来的调试路径。当前随附资料缺少完整的逐次串口回放与逐项实测帧率。</p>
+        </article>
+        <aside class="bench-notes" aria-labelledby="trace-title">
+          <h3 id="trace-title">证据能追溯到哪里</h3>
+          <dl>
+            <div><dt>下单与出货</dt><dd>嘉立创进度记录显示，PCB 和 SMT 于 11 月 26 日下单，11 月 30 日完成双面贴装并发货。<a href="#production">看真实下单截图</a></dd></div>
+            <div><dt>实板与设计对应</dt><dd>顶面的接口布局和底面的 RST（SW1）、R7、R8、R9 均对上六层归档工程。订单截图只显示制造进度，上传生产包的哈希仍缺直接记录。</dd></div>
+            <div><dt>点亮与功能</dt><dd>现场照片拍到了屏幕上的宣传画面。Pix 状态屏、扩展桌面和两种模式的切换由我实板确认，固件可查到两路 USB 接口和切换逻辑。眼图、成品阻抗、EMC、温升和长期稳定性仍缺本案例实测记录。</dd></div>
+          </dl>
+          <div class="source-links">
+            <a href="evidence/bench/pix-compatibility.md" download>Pix 实板记录</a>
+            <a href="evidence/bench/pix-board.md" download>板卡接线</a>
+            <button type="button" class="text-button media-button" data-image="assets/assembly.png" data-caption="六层工程 · 顶面与底面装配模型，可对照首板实拍">对照装配模型</button>
+            <a href="evidence/bench/studio-compatibility.md" download>Windows 上位机兼容记录</a>
+          </div>
+        </aside>
+      </div>
+      <details id="production" class="order-progress" open>
+        <summary>嘉立创下单与出货实图</summary>
+        <button type="button" class="gallery-card order-photo media-button" data-image="assets/pcb-order-progress.png" data-caption="嘉立创 PCB 和 SMT 进度原图 · 11 月 26 日下单，11 月 30 日发货">
+          <img src="assets/pcb-order-progress.png" alt="嘉立创 PCB 与 SMT 进度截图，左右两栏记录了下单、审核、生产、双面贴装和出货的日期时间" width="1208" height="743" loading="lazy">
+          <span>嘉立创进度原图 · 点击放大看时间</span>
+        </button>
+        <dl>
+          <div><dt>PCB 下单</dt><dd><time datetime="2026-11-26T09:18:34+08:00">11.26 09:18</time></dd></div>
+          <div><dt>SMT 下单</dt><dd><time datetime="2026-11-26T09:54:11+08:00">11.26 09:54</time></dd></div>
+          <div><dt>双面贴装完成</dt><dd><time datetime="2026-11-30T16:39:53+08:00">11.30 16:39</time></dd></div>
+          <div><dt>PCB 和 SMT 发货</dt><dd><time datetime="2026-11-30T19:38:15+08:00">11.30 19:38</time></dd></div>
+        </dl>
+        <p class="note">进度截图记录了制板和双面贴装的时间。<a href="evidence/bench/production-and-bringup.md" download>下载记录与固件依据</a></p>
+      </details>
+    </section>
+
+    <section id="skill" class="section wrap" aria-labelledby="skill-title">
+      <div class="closing">
+        <div><p class="eyebrow">在 Skill 上多花一点时间</p><h2 id="skill-title">有时间打磨 Skill，完全可以画得更漂亮</h2><p>这次我试的是只交代目标，把布局布线交给 AI。你愿意花时间，就可以把自己的布局和走线规范写进 Skill，配上认可的工程图，再让 AI 按规则返工。图能画得更清楚，走线也可以更漂亮。</p></div>
+        <ol>
+          <li><strong>用真实的改前改后教审图。</strong> 给降压反馈、晶振、USB、MIPI 各一组图，写下为何挪某个器件，以及哪根线应该给哪组信号让位。</li>
+          <li><strong>把规则写成能复查的条件。</strong> 记录 0402 焊盘间禁穿、晶振保护区、差分参考层和不必要的换层。每轮用真实铜图逐处复查。</li>
+          <li><strong>允许 AI 回到布局重来。</strong> 固定接口和机械限制，试两三种 DSI 串阻方向。比较线宽过渡、回流和过孔，再决定哪版值得留下。</li>
+          <li><strong>给上板留一条可追溯链。</strong> 对齐原生工程、订单包和实板标识，留存点屏照片、串口日志与测试配置。</li>
+        </ol>
+        <div class="source-links"><a href="evidence/inputs/schematic-skill.md" download>后续原理图 Skill</a><a href="evidence/inputs/pcb-layout-skill.md" download>后续 PCB Skill</a><a href="evidence/inputs/workspace-agents.md" download>工作区 AGENTS.md</a></div>
+        <p class="note">随附的是后来留存的流程文件，可用于下一轮打磨。</p>
+      </div>
+    </section>
+    <section id="open-source" class="section wrap" aria-labelledby="open-source-title">
+      <div class="mode-panel">
+        <h2 id="open-source-title">开源项目</h2>
+        <p class="section-intro">硬件工程见立创开源硬件平台。ESP32-P4 固件和 Pix Studio Windows 上位机在各自的 GitHub 仓库维护。</p>
+        <div class="actions">
+          <a class="button primary" href="https://oshwhub.com/li-chuang-kai-fa-ban/project_tboybngb">查看立创开源硬件项目</a>
+          <a class="button secondary" href="https://github.com/BitBrow/pix-esp32-p4">ESP32-P4 固件</a>
+          <a class="button secondary" href="https://github.com/BitBrow/pix-studio">Pix Studio 上位机</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer"><span>Pix ESP32-P4 · 立创泰山派 10.1 英寸 MIPI 屏</span><a href="#top">回到顶部</a></footer>
+
+  <dialog id="image-dialog" aria-labelledby="dialog-caption">
+    <div class="dialog-top"><h2 id="dialog-caption">项目图片</h2><div><button type="button" class="button small" id="zoom-image" aria-pressed="false">原尺寸</button><button type="button" class="button small" id="close-image">关闭</button></div></div>
+    <div class="dialog-body" id="dialog-body"><img id="dialog-image" alt=""></div>
+  </dialog>
+</body>
+</html>

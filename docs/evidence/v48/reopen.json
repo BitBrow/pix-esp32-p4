@@ -1,0 +1,22 @@
+{
+  "pcb": "USB Display.epcb2",
+  "pcb_sha256": "52a15fa33d0ee526cd8188cebe03ab08b5e0526557ce55d927454245674042ad",
+  "matches_cam_file": true,
+  "parts": 134,
+  "pads": 490,
+  "compared_fields": [
+    "board_polygons",
+    "copper_arcs",
+    "copper_lines",
+    "copper_polylines",
+    "holes",
+    "layers",
+    "parts",
+    "pcb",
+    "pours",
+    "ratline_nets",
+    "regions",
+    "vias"
+  ],
+  "changed_fields": []
+}

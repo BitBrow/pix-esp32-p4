@@ -1,0 +1,136 @@
+{
+  "pcb_sha256": "52a15fa33d0ee526cd8188cebe03ab08b5e0526557ce55d927454245674042ad",
+  "model_through_via_mm": 1.5194001,
+  "stack_copper_centres_mm": {
+    "1": 0.0,
+    "15": 0.2355012,
+    "16": 0.6506997,
+    "17": 0.8687003,
+    "18": 1.2838989,
+    "2": 1.5194001
+  },
+  "usb_barrels": [
+    {
+      "net": "USB_DP",
+      "xy_mm": [
+        6.02,
+        16.14932
+      ],
+      "connected_layers": [
+        1,
+        18
+      ],
+      "z_used_mm": 1.2838989,
+      "bottom_stub_mm": 0.23550119999999986
+    },
+    {
+      "net": "USB_DP",
+      "xy_mm": [
+        6.02,
+        15.1511
+      ],
+      "connected_layers": [
+        1,
+        18
+      ],
+      "z_used_mm": 1.2838989,
+      "bottom_stub_mm": 0.23550119999999986
+    }
+  ],
+  "usb": {
+    "USB_DM": {
+      "A7": {
+        "start": "U1.49",
+        "end": "J101.A7",
+        "xy_mm": 17.838779,
+        "barrel_mm": 0,
+        "via_count": 0,
+        "total_mm": 17.838779,
+        "esd_path": {
+          "start": "J101.A7",
+          "end": "D101.1",
+          "xy_mm": 1.839058,
+          "barrel_mm": 0,
+          "via_count": 0,
+          "total_mm": 1.839058
+        }
+      },
+      "B7": {
+        "start": "U1.49",
+        "end": "J101.B7",
+        "xy_mm": 21.392748,
+        "barrel_mm": 0,
+        "via_count": 0,
+        "total_mm": 21.392748,
+        "esd_path": {
+          "start": "J101.B7",
+          "end": "D101.1",
+          "xy_mm": 1.71491,
+          "barrel_mm": 0,
+          "via_count": 0,
+          "total_mm": 1.71491
+        }
+      }
+    },
+    "USB_DP": {
+      "A6": {
+        "start": "U1.50",
+        "end": "J101.A6",
+        "xy_mm": 17.837474,
+        "barrel_mm": 0,
+        "via_count": 0,
+        "total_mm": 17.837474,
+        "esd_path": {
+          "start": "J101.A6",
+          "end": "D101.2",
+          "xy_mm": 4.518358,
+          "barrel_mm": 2.567798,
+          "via_count": 2,
+          "total_mm": 7.086156
+        }
+      },
+      "B6": {
+        "start": "U1.50",
+        "end": "J101.B6",
+        "xy_mm": 18.835694,
+        "barrel_mm": 2.567798,
+        "via_count": 2,
+        "total_mm": 21.403492,
+        "esd_path": {
+          "start": "J101.B6",
+          "end": "D101.2",
+          "xy_mm": 1.839058,
+          "barrel_mm": 0,
+          "via_count": 0,
+          "total_mm": 1.839058
+        }
+      }
+    }
+  },
+  "usb_port_skew_mm": {
+    "A": 0.001305,
+    "B": 0.010744
+  },
+  "usb_whole_net_xy_mm": {
+    "USB_DP": 21.515292,
+    "USB_DM": 21.392748
+  },
+  "whole_net_xy_skew_mm": 0.122544,
+  "crossover_reference_CAM": {
+    "cam_sha256": "988e34b793bf9ed69b1f68f26f4b3a1ef017d50894132f520ed8dbf149ff9131",
+    "signal_layer": 18,
+    "length_mm": 0.99822,
+    "projection": {
+      "17": {
+        "center_not_over_GND_mm": 0.99822,
+        "midpoint_to_GND_mm": 0.859367,
+        "center_over_3V3_mm": 0.0
+      },
+      "2": {
+        "center_not_over_GND_mm": 0.79822,
+        "midpoint_to_GND_mm": 0.0,
+        "center_over_3V3_mm": 0.0
+      }
+    }
+  }
+}
